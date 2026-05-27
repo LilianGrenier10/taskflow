@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TP IA-first · Les sujets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFFFFF; --bg-elev: #FAFAFA; --bg-elev-2: #F1F2F4;
+    --border: #E4E4E7; --border-soft: #EDEDF0;
+    --text: #0A0A0A; --text-soft: #3F3F46; --text-dim: #71717A;
+    --brand: #E60028; --brand-soft: #C00020;
+    --accent: #0A0A0A; --accent-soft: #3F3F46;
+    --code-bg: #F4F4F5;
+    --guide-bg: #FEE7EB; --guide-border: #E60028;
+    --example-bg: #F4F4F5; --example-border: #0A0A0A;
+    --sidebar-bg: #0A0A0A;
+    --sidebar-text: #E4E4E7; --sidebar-text-soft: #A1A1AA; --sidebar-text-dim: #71717A;
+    --sidebar-border: #27272A; --sidebar-elev: #18181B;
+    --sidebar-w: 320px; --content-max: 880px;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', 'Menlo', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+  body { font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.65; font-size: 15px; -webkit-font-smoothing: antialiased; }
+  .layout { display: grid; grid-template-columns: var(--sidebar-w) 1fr; min-height: 100vh; }
+  .sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--sidebar-bg); color: var(--sidebar-text); padding: 28px 22px; }
+  .sidebar-brand { display: flex; align-items: center; gap: 12px; font-size: 19px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.3px; margin-bottom: 4px; }
+  .sidebar-brand svg { flex-shrink: 0; }
+  .sidebar-brand .brand-accent { color: var(--brand); }
+  .sidebar-subtitle { font-family: var(--font-mono); font-size: 10px; color: var(--sidebar-text-dim); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 26px; }
+  .nav { list-style: none; }
+  .nav li { margin: 2px 0; }
+  .nav a { display: block; padding: 7px 10px; color: var(--sidebar-text-soft); text-decoration: none; font-size: 13.5px; border-radius: 4px; transition: all 0.12s ease; border-left: 2px solid transparent; }
+  .nav a:hover { color: var(--sidebar-text); background: var(--sidebar-elev); }
+  .nav a.active { color: #FFFFFF; background: var(--sidebar-elev); border-left-color: var(--brand); font-weight: 600; }
+  .nav-num { display: inline-block; color: var(--sidebar-text-dim); font-family: var(--font-mono); font-size: 11px; margin-right: 8px; width: 22px; }
+  .nav a.active .nav-num { color: var(--brand); }
+  .nav-section { font-size: 10px; color: var(--sidebar-text-dim); text-transform: uppercase; letter-spacing: 1.2px; padding: 20px 10px 6px; font-weight: 700; }
+  .toc-title { font-family: var(--font-mono); font-size: 10px; color: var(--sidebar-text-dim); text-transform: uppercase; letter-spacing: 1.2px; padding: 22px 10px 6px; font-weight: 700; }
+  .toc { list-style: none; }
+  .toc li { margin: 1px 0; }
+  .toc a { display: block; padding: 5px 10px 5px 22px; color: var(--sidebar-text-dim); text-decoration: none; font-size: 12.5px; border-radius: 4px; }
+  .toc a:hover { color: var(--sidebar-text); background: var(--sidebar-elev); }
+  .nav a, .toc a { border-bottom: none; }
+  .content { padding: 56px 64px 56px; max-width: calc(var(--content-max) + 128px); }
+  .content-inner { max-width: var(--content-max); }
+  h1 { font-size: 40px; font-weight: 800; color: var(--text); margin-bottom: 16px; letter-spacing: -0.8px; }
+  h1 .h1-accent { color: var(--brand); }
+  h2 { font-size: 26px; font-weight: 800; color: var(--text); margin: 54px 0 16px; padding-bottom: 11px; border-bottom: 2px solid var(--text); letter-spacing: -0.4px; }
+  h2 .h2-num { color: var(--brand); font-family: var(--font-mono); font-size: 17px; font-weight: 500; margin-right: 13px; }
+  h3 { font-size: 16px; font-weight: 700; color: var(--text); margin: 28px 0 10px; }
+  h3 .h3-accent { color: var(--brand); }
+  h4 { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--brand); text-transform: uppercase; letter-spacing: 0.6px; margin: 22px 0 8px; }
+  p { margin: 12px 0; }
+  ul, ol { margin: 12px 0 12px 24px; }
+  li { margin: 5px 0; }
+  a { color: var(--brand); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.15s; }
+  a:hover { border-bottom-color: var(--brand); }
+  strong { color: var(--text); font-weight: 700; }
+  em { color: var(--text-soft); font-style: italic; }
+  code { font-family: var(--font-mono); background: var(--code-bg); color: var(--brand); padding: 2px 6px; border-radius: 3px; font-size: 12.5px; border: 1px solid var(--border-soft); }
+  pre { background: #0A0A0A; color: #E4E4E7; border-radius: 6px; padding: 14px 16px; margin: 14px 0; overflow-x: auto; font-family: var(--font-mono); font-size: 12px; line-height: 1.55; }
+  pre code { background: transparent; color: inherit; border: none; padding: 0; font-size: inherit; }
+  .tok-key { color: #93C5FD; }
+  .tok-str { color: #FCD34D; }
+  .tok-com { color: #A1A1AA; font-style: italic; }
+  .tok-fn  { color: #FCA5A5; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  th { background: #0A0A0A; color: #FFFFFF; text-align: left; padding: 9px 12px; font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; }
+  td { padding: 9px 12px; border-bottom: 1px solid var(--border-soft); vertical-align: top; color: var(--text-soft); }
+  tr:last-child td { border-bottom: none; }
+  td a { color: var(--brand); }
+  .bareme-sec td { background: var(--text); color: #FFFFFF; font-weight: 700; }
+  .bareme-total td { background: var(--brand); color: #FFFFFF; font-weight: 700; }
+  .num-col { text-align: center; white-space: nowrap; }
+  .frontmatter { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 6px; padding: 16px 20px; margin: 0 0 26px; }
+  .frontmatter table { margin: 0; background: transparent; border: none; border-radius: 0; }
+  .frontmatter th, .frontmatter td { border: none; padding: 4px 10px 4px 0; background: transparent; text-transform: none; letter-spacing: normal; font-size: 13.5px; color: var(--text-soft); }
+  .frontmatter th { color: var(--text-dim); font-weight: 500; font-family: var(--font-mono); font-size: 12px; width: 210px; }
+  .frontmatter td { color: var(--text); }
+  .guide { background: var(--guide-bg); border-left: 3px solid var(--guide-border); border-radius: 0 6px 6px 0; padding: 12px 16px; margin: 14px 0; font-size: 13.5px; color: var(--text); }
+  .guide-label { display: inline-block; font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--brand); font-weight: 700; margin-right: 8px; }
+  .banner-exemple { background: var(--example-bg); border-left: 3px solid var(--example-border); border-radius: 0 6px 6px 0; padding: 12px 16px; margin: 14px 0; font-size: 13.5px; color: var(--text); }
+  .banner-exemple-label { display: inline-block; font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--text); font-weight: 700; margin-right: 8px; }
+  .banner-calib { background: #FFF8DC; border-left: 3px solid #C9791C; border-radius: 0 6px 6px 0; padding: 12px 16px; margin: 14px 0 18px; font-size: 13px; color: var(--text); }
+  .banner-calib-label { display: inline-block; font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: #C9791C; font-weight: 700; margin-right: 8px; }
+  .todo { border: 1px dashed #D4D4D8; border-radius: 6px; padding: 13px 16px; margin: 12px 0; color: var(--text-dim); font-style: italic; font-size: 13.5px; background: var(--bg-elev); }
+  .todo-label { display: inline-block; font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-dim); font-weight: 700; margin-right: 8px; font-style: normal; }
+  .wf-cap { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-dim); margin: 18px 0 6px; }
+  .wireframe { border: 1.5px solid #C4C8D2; border-radius: 8px; background: #fff; margin: 8px 0 4px; overflow: hidden; max-width: 460px; }
+  .wireframe.wf-empty { border-style: dashed; }
+  .wf-empty-body { padding: 56px 16px; text-align: center; color: #9AA0AE; font-style: italic; font-size: 12.5px; }
+  .wf-bar { background: #ECEEF2; padding: 9px 13px; font-size: 11.5px; color: #3F3F46; border-bottom: 1px solid #DADCE3; font-family: var(--font-mono); font-weight: 600; }
+  .wf-filters { display: flex; gap: 6px; padding: 8px 13px; border-bottom: 1px solid #E8EAEF; background: #FAFBFC; flex-wrap: wrap; }
+  .wf-chip { font-family: var(--font-mono); font-size: 10px; padding: 3px 8px; border-radius: 10px; background: #FFFFFF; border: 1px solid #DADCE3; color: #6B7280; text-transform: uppercase; letter-spacing: 0.4px; }
+  .wf-chip.active { background: #0A0A0A; color: #FFFFFF; border-color: #0A0A0A; }
+  .wf-body { padding: 14px; display: flex; flex-direction: column; gap: 9px; }
+  .wf-bubble { max-width: 80%; padding: 8px 12px; border-radius: 10px; font-size: 12.5px; line-height: 1.45; }
+  .wf-bubble.bot { background: #F1F2F4; color: #0A0A0A; align-self: flex-start; border-bottom-left-radius: 3px; }
+  .wf-bubble.user { background: #0A0A0A; color: #fff; align-self: flex-end; border-bottom-right-radius: 3px; }
+  .wf-loading { padding: 5px 12px; color: #9AA0AE; font-style: italic; font-size: 11.5px; align-self: flex-start; }
+  .wf-input { display: flex; align-items: center; gap: 8px; border: 1px solid #D5D8E0; border-radius: 8px; padding: 8px 12px; color: #9AA0AE; font-size: 12.5px; margin: 2px 14px 14px; }
+  .wf-send { margin-left: auto; background: var(--brand); color: #fff; border-radius: 6px; padding: 4px 11px; font-size: 11px; font-weight: 600; }
+  .wf-fab { position: absolute; bottom: 60px; right: 14px; background: var(--brand); color: #fff; padding: 8px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; box-shadow: 0 3px 8px rgba(230, 0, 40, 0.4); }
+  .wf-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 13px; border-bottom: 1px solid #E8EAEF; font-size: 12.5px; color: #0A0A0A; }
+  .wf-sub { padding: 5px 13px 5px 28px; font-size: 11.5px; color: #6B7280; border-bottom: 1px solid #F1F3F6; }
+  .wf-row:last-child, .wf-sub:last-child { border-bottom: none; }
+  .wf-tag { font-family: var(--font-mono); font-size: 9.5px; background: #F1F2F4; color: #3F3F46; padding: 2px 8px; border-radius: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .wf-tag.brand { background: var(--brand); color: #FFFFFF; }
+  .wf-map { height: 200px; background: linear-gradient(135deg, #E8EEF2 0%, #DDE5EE 100%); position: relative; overflow: hidden; }
+  .wf-map::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(90deg, rgba(255,255,255,0.45) 1px, transparent 1px), linear-gradient(0deg, rgba(255,255,255,0.45) 1px, transparent 1px); background-size: 32px 32px; }
+  .wf-pin { position: absolute; width: 14px; height: 14px; border-radius: 50% 50% 50% 0; background: var(--brand); transform: rotate(-45deg); border: 2px solid #FFFFFF; box-shadow: 0 2px 4px rgba(0,0,0,0.25); }
+  .wf-pin.user { background: #0A0A0A; }
+  .wf-pref { padding: 14px; }
+  .wf-pref .label { font-family: var(--font-mono); font-size: 10px; color: #71717A; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 6px; font-weight: 700; }
+  .wf-pref .row { margin-bottom: 14px; }
+  .wf-pref .row:last-child { margin-bottom: 0; }
+  .wf-pref .chips { display: flex; gap: 5px; flex-wrap: wrap; }
+  .wf-pref .twocol { display: flex; gap: 24px; font-size: 12.5px; color: #0A0A0A; }
+  .wf-pref .twocol .col { flex: 1; }
+  .wf-pref .hint { margin-top: 12px; font-size: 11px; color: #6B7280; font-style: italic; }
+  .pager { display: flex; justify-content: space-between; gap: 16px; margin: 64px 0 0; padding-top: 28px; border-top: 1px solid var(--border); }
+  .pager a { flex: 0 1 320px; display: flex; flex-direction: column; padding: 12px 16px; border: 1px solid var(--border); border-radius: 6px; text-decoration: none; transition: all 0.15s; border-bottom: 1px solid var(--border); }
+  .pager a:hover { border-color: var(--brand); background: var(--bg-elev); }
+  .pager-next { margin-left: auto; text-align: right; }
+  .pager-spacer { flex: 0 1 320px; }
+  .pager-dir { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-dim); }
+  .pager-title { font-size: 14.5px; font-weight: 700; color: var(--text); margin-top: 4px; }
+  .pager a:hover .pager-title { color: var(--brand); }
+  .footer { margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--border); color: var(--text-dim); font-size: 11.5px; font-family: var(--font-mono); }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-dim); }
+  .sidebar::-webkit-scrollbar-track { background: var(--sidebar-bg); }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--sidebar-border); }
+  @media (max-width: 1024px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: relative; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+    .content { padding: 40px 30px 40px; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="34" height="34" rx="6" fill="#0A0A0A"/><path d="M10 9 L17 17 L24 9 M17 17 L17 26" stroke="#E60028" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>TP IA-first</span></div>
+    <div class="sidebar-subtitle">Bachelor 2 · Ynov</div>
+    <ul class="nav">
+      <li><a href="index.html"><span class="nav-num">▪</span>Vue d’ensemble</a></li>
+      <li class="nav-section">L’énoncé</li>
+      <li><a href="deroule.html"><span class="nav-num">·</span>Déroulé et méthode</a></li>
+      <li><a href="sujets.html" class="active"><span class="nav-num">·</span>Les sujets</a></li>
+      <li><a href="contraintes.html"><span class="nav-num">·</span>Contraintes techniques</a></li>
+      <li><a href="bareme.html"><span class="nav-num">·</span>Barème</a></li>
+      <li><a href="regles.html"><span class="nav-num">·</span>Règles et intégrité</a></li>
+      <li class="nav-section">Votre doc de conception</li>
+      <li><a href="01-produit-perimetre.html"><span class="nav-num">01.</span>Produit et périmètre</a></li>
+      <li><a href="02-modele-metier.html"><span class="nav-num">02.</span>Modèle métier</a></li>
+      <li><a href="03-securite.html"><span class="nav-num">03.</span>Sécurité</a></li>
+      <li><a href="04-test-strategy.html"><span class="nav-num">04.</span>Test Strategy</a></li>
+      <li><a href="05-wireframes.html"><span class="nav-num">05.</span>Wireframes</a></li>
+      <li class="nav-section">Exemple · Carnet de voyage</li>
+      <li><a href="01-produit-perimetre-exemple.html"><span class="nav-num">01.</span>Produit et périmètre</a></li>
+      <li><a href="02-modele-metier-exemple.html"><span class="nav-num">02.</span>Modèle métier</a></li>
+      <li><a href="03-securite-exemple.html"><span class="nav-num">03.</span>Sécurité</a></li>
+      <li><a href="04-test-strategy-exemple.html"><span class="nav-num">04.</span>Test Strategy</a></li>
+      <li><a href="05-wireframes-exemple.html"><span class="nav-num">05.</span>Wireframes</a></li>
+      <li class="nav-section">Ressources</li>
+      <li><a href="skill-doc-projet.html"><span class="nav-num">◆</span>Skill doc_projet</a></li>
+    </ul>
+    <div class="toc-title">Sommaire</div>
+    <ul class="toc">
+      <li><a href="#s1">1. Le sujet de référence (fil rouge des exemples)</a></li>
+      <li><a href="#s2">2. Choisir un sujet</a></li>
+      <li><a href="#s3">3. Les 6 sujets imposés</a></li>
+      <li><a href="#s4">4. Sujet libre : critères imposés</a></li>
+    </ul>
+  </aside>
+
+  <main class="content">
+  <div class="content-inner">
+
+    <h1>Les sujets</h1>
+    <div class="frontmatter"><table><tr><th>Version</th><td>1.0</td></tr><tr><th>Dernière mise à jour</th><td>2026-05-25</td></tr><tr><th>Périmètre</th><td>Sujet de référence, 6 sujets imposés, critères d’un sujet libre</td></tr></table></div>
+    <p>Le sujet détermine le domaine de votre assistant. Lisez d’abord le sujet de référence qui sert de fil rouge aux exemples, puis choisissez parmi les 6 ou préparez un sujet libre.</p>
+
+    <section id="s1">
+      <h2><span class="h2-num">1.</span>Le sujet de référence (fil rouge des exemples)</h2>
+      
+      <p>Un sujet de référence sert de fil rouge dans la version « Exemple » de la doc de conception (accessible dans la sidebar). <strong>Vous ne le choisissez pas</strong> : il est distinct des 6 sujets ci-dessous et délibérément plus étoffé, pour vous donner une cible inspirationnelle sans favoriser aucun sujet.</p>
+      <h3>Carnet de voyage</h3>
+      <p><em>Contexte.</em> Un voyageur garde une trace structurée de ses voyages et de leurs étapes en discutant avec un assistant. Le carnet remplace les notes éparpillées (papier, photos, vocaux) par une seule conversation, sert de compagnon sur le terrain (avec un bouton « ici » géolocalisé) et de journal de souvenirs après le voyage.</p>
+      <ul>
+        <li><strong>Entités (3) :</strong> Voyage (statut), Étape (avec géoloc), Préférences personnelles.</li>
+        <li><strong>Catalogue d’intentions (12) :</strong> CRUD voyages et étapes, lecture filtrée par mois et par destination, suggestion d’activité contextuelle (génératif), édition des préférences en chat, vue carte, résumé.</li>
+        <li><strong>Vue principale :</strong> carte Leaflet du voyage actif, plus liste filtrable et écran préférences en lecture.</li>
+      </ul>
+      <p class="ex-note">Note : l’exemple va au-delà de ce qu’on demande aux étudiants (3 entités, geoloc, carte, mode offline). C’est volontaire : c’est un horizon produit, pas un attendu.</p>
+    </section>
+
+    <section id="s2">
+      <h2><span class="h2-num">2.</span>Choisir un sujet</h2>
+      
+      <p>Choisissez UN sujet parmi les 6 ci-dessous, ou proposez le vôtre (voir la dernière section). Tous les sujets sont de difficulté équivalente : un assistant conversationnel, une authentification, 2 entités et un catalogue d’intentions dont au moins une générative. L’utilisateur connecté n’est pas compté dans les 2 entités. Le sujet est arrêté pendant la phase 0.</p>
+    </section>
+
+    <section id="s3">
+      <h2><span class="h2-num">3.</span>Les 6 sujets imposés</h2>
+      
+      <h3>Sujet 1 : Assistant de gestion de tâches d’équipe</h3>
+      <p><em>Contexte.</em> Une équipe pilote ses tâches en discutant avec un assistant, sans formulaire.</p>
+      <ul>
+        <li><strong>Entités (2) :</strong> Projet, Tâche.</li>
+        <li><strong>Intentions attendues :</strong> créer une tâche dans un projet ; lister et filtrer (« qu’est-ce qui est en retard ? ») ; changer le statut ; supprimer ; intention générative (« découpe cette tâche en sous-tâches »).</li>
+        <li><strong>Vue en lecture seule :</strong> un tableau des projets et de leurs tâches, avec les statuts.</li>
+      </ul>
+      <h3>Sujet 2 : Assistant CRM (carnet de prospects)</h3>
+      <p><em>Contexte.</em> Un commercial gère ses prospects et ses échanges en langage naturel.</p>
+      <ul>
+        <li><strong>Entités (2) :</strong> Contact, Interaction.</li>
+        <li><strong>Intentions attendues :</strong> ajouter un contact ; enregistrer une interaction ; consulter un contact et son historique ; mettre à jour ; intention générative (« rédige une relance pour Marie »).</li>
+        <li><strong>Vue en lecture seule :</strong> la liste des contacts avec leur dernière interaction.</li>
+      </ul>
+      <h3>Sujet 3 : Assistant catalogue et avis (films, livres ou jeux)</h3>
+      <p><em>Contexte.</em> Une communauté ajoute et interroge des œuvres et des avis par le chat.</p>
+      <ul>
+        <li><strong>Entités (2) :</strong> Œuvre, Avis.</li>
+        <li><strong>Intentions attendues :</strong> ajouter une œuvre ; publier un avis ; lister et chercher ; intention générative (« résume les avis de Dune »).</li>
+        <li><strong>Vue en lecture seule :</strong> le catalogue des œuvres avec leur note moyenne.</li>
+        <li><strong>Option RAG (non notée) :</strong> répondre à une question ouverte sur les avis d’une œuvre.</li>
+      </ul>
+      <h3>Sujet 4 : Assistant de dépenses partagées</h3>
+      <p><em>Contexte.</em> Un groupe d’amis enregistre ses dépenses communes en discutant.</p>
+      <ul>
+        <li><strong>Entités (2) :</strong> Groupe, Dépense.</li>
+        <li><strong>Intentions attendues :</strong> créer un groupe ; ajouter une dépense, la catégorie étant déduite par l’IA ; lister les dépenses d’un groupe ; supprimer ; intention générative (« fais le bilan du groupe »).</li>
+        <li><strong>Vue en lecture seule :</strong> les dépenses par groupe, avec le total.</li>
+      </ul>
+      <h3>Sujet 5 : Assistant de petites annonces étudiantes</h3>
+      <p><em>Contexte.</em> Les étudiants publient et cherchent des annonces en discutant avec l’assistant.</p>
+      <ul>
+        <li><strong>Entités (2) :</strong> Annonce, Catégorie.</li>
+        <li><strong>Intentions attendues :</strong> publier une annonce, l’IA rédigeant le texte et choisissant la catégorie ; lister et filtrer ; modifier ou supprimer ses annonces ; intention générative (reformuler une annonce).</li>
+        <li><strong>Vue en lecture seule :</strong> le fil des annonces classées par catégorie.</li>
+        <li><strong>Option RAG (non notée) :</strong> recherche sémantique sur le fil d’annonces.</li>
+      </ul>
+      <h3>Sujet 6 : Assistant de suivi d’habitudes</h3>
+      <p><em>Contexte.</em> Un utilisateur suit ses habitudes en discutant avec un coach.</p>
+      <ul>
+        <li><strong>Entités (2) :</strong> Habitude, Suivi quotidien.</li>
+        <li><strong>Intentions attendues :</strong> créer une habitude ; valider une habitude du jour ; consulter l’état du jour ; supprimer ; intention générative (« fais mon bilan de la semaine »).</li>
+        <li><strong>Vue en lecture seule :</strong> un tableau des habitudes et de leur état récent.</li>
+      </ul>
+    </section>
+
+    <section id="s4">
+      <h2><span class="h2-num">4.</span>Sujet libre : critères imposés</h2>
+      
+      <p>Vous pouvez proposer votre propre sujet. Il doit être validé par l’intervenant pendant la phase 0 et respecter TOUS les critères suivants :</p>
+      <ul>
+        <li>Une application IA-first : le chat est le seul point d’entrée des actions.</li>
+        <li>Exactement 2 entités métier (hors utilisateur connecté), reliées par une relation.</li>
+        <li>Un catalogue de 4 à 6 intentions, dont au moins une intention générative.</li>
+        <li>Une authentification utilisateur via Supabase.</li>
+        <li>Des données fictives uniquement, aucune donnée personnelle réelle.</li>
+        <li>Réalisable en 3 h : aucune intégration externe complexe au-delà de Supabase et Ollama Cloud.</li>
+      </ul>
+    </section>
+
+    <nav class="pager"><a class="pager-prev" href="deroule.html"><span class="pager-dir">&#8592; Précédent</span><span class="pager-title">Déroulé et méthode</span></a><a class="pager-next" href="contraintes.html"><span class="pager-dir">Suivant &#8594;</span><span class="pager-title">Contraintes techniques</span></a></nav>
+
+    <div class="footer">TP IA-first · Énoncé et doc de conception · v1.0</div>
+
+  </div>
+  </main>
+</div>
+</body>
+</html>

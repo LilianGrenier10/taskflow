@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TP IA-first · Produit et périmètre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFFFFF; --bg-elev: #FAFAFA; --bg-elev-2: #F1F2F4;
+    --border: #E4E4E7; --border-soft: #EDEDF0;
+    --text: #0A0A0A; --text-soft: #3F3F46; --text-dim: #71717A;
+    --brand: #E60028; --brand-soft: #C00020;
+    --accent: #0A0A0A; --accent-soft: #3F3F46;
+    --code-bg: #F4F4F5;
+    --guide-bg: #FEE7EB; --guide-border: #E60028;
+    --example-bg: #F4F4F5; --example-border: #0A0A0A;
+    --sidebar-bg: #0A0A0A;
+    --sidebar-text: #E4E4E7; --sidebar-text-soft: #A1A1AA; --sidebar-text-dim: #71717A;
+    --sidebar-border: #27272A; --sidebar-elev: #18181B;
+    --sidebar-w: 320px; --content-max: 880px;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', 'Menlo', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+  body { font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.65; font-size: 15px; -webkit-font-smoothing: antialiased; }
+  .layout { display: grid; grid-template-columns: var(--sidebar-w) 1fr; min-height: 100vh; }
+  .sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--sidebar-bg); color: var(--sidebar-text); padding: 28px 22px; }
+  .sidebar-brand { display: flex; align-items: center; gap: 12px; font-size: 19px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.3px; margin-bottom: 4px; }
+  .sidebar-brand svg { flex-shrink: 0; }
+  .sidebar-brand .brand-accent { color: var(--brand); }
+  .sidebar-subtitle { font-family: var(--font-mono); font-size: 10px; color: var(--sidebar-text-dim); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 26px; }
+  .nav { list-style: none; }
+  .nav li { margin: 2px 0; }
+  .nav a { display: block; padding: 7px 10px; color: var(--sidebar-text-soft); text-decoration: none; font-size: 13.5px; border-radius: 4px; transition: all 0.12s ease; border-left: 2px solid transparent; }
+  .nav a:hover { color: var(--sidebar-text); background: var(--sidebar-elev); }
+  .nav a.active { color: #FFFFFF; background: var(--sidebar-elev); border-left-color: var(--brand); font-weight: 600; }
+  .nav-num { display: inline-block; color: var(--sidebar-text-dim); font-family: var(--font-mono); font-size: 11px; margin-right: 8px; width: 22px; }
+  .nav a.active .nav-num { color: var(--brand); }
+  .nav-section { font-size: 10px; color: var(--sidebar-text-dim); text-transform: uppercase; letter-spacing: 1.2px; padding: 20px 10px 6px; font-weight: 700; }
+  .toc-title { font-family: var(--font-mono); font-size: 10px; color: var(--sidebar-text-dim); text-transform: uppercase; letter-spacing: 1.2px; padding: 22px 10px 6px; font-weight: 700; }
+  .toc { list-style: none; }
+  .toc li { margin: 1px 0; }
+  .toc a { display: block; padding: 5px 10px 5px 22px; color: var(--sidebar-text-dim); text-decoration: none; font-size: 12.5px; border-radius: 4px; }
+  .toc a:hover { color: var(--sidebar-text); background: var(--sidebar-elev); }
+  .nav a, .toc a { border-bottom: none; }
+  .content { padding: 56px 64px 56px; max-width: calc(var(--content-max) + 128px); }
+  .content-inner { max-width: var(--content-max); }
+  h1 { font-size: 40px; font-weight: 800; color: var(--text); margin-bottom: 16px; letter-spacing: -0.8px; }
+  h1 .h1-accent { color: var(--brand); }
+  h2 { font-size: 26px; font-weight: 800; color: var(--text); margin: 54px 0 16px; padding-bottom: 11px; border-bottom: 2px solid var(--text); letter-spacing: -0.4px; }
+  h2 .h2-num { color: var(--brand); font-family: var(--font-mono); font-size: 17px; font-weight: 500; margin-right: 13px; }
+  h3 { font-size: 16px; font-weight: 700; color: var(--text); margin: 28px 0 10px; }
+  h3 .h3-accent { color: var(--brand); }
+  h4 { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--brand); text-transform: uppercase; letter-spacing: 0.6px; margin: 22px 0 8px; }
+  p { margin: 12px 0; }
+  ul, ol { margin: 12px 0 12px 24px; }
+  li { margin: 5px 0; }
+  a { color: var(--brand); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.15s; }
+  a:hover { border-bottom-color: var(--brand); }
+  strong { color: var(--text); font-weight: 700; }
+  em { color: var(--text-soft); font-style: italic; }
+  code { font-family: var(--font-mono); background: var(--code-bg); color: var(--brand); padding: 2px 6px; border-radius: 3px; font-size: 12.5px; border: 1px solid var(--border-soft); }
+  pre { background: #0A0A0A; color: #E4E4E7; border-radius: 6px; padding: 14px 16px; margin: 14px 0; overflow-x: auto; font-family: var(--font-mono); font-size: 12px; line-height: 1.55; }
+  pre code { background: transparent; color: inherit; border: none; padding: 0; font-size: inherit; }
+  .tok-key { color: #93C5FD; }
+  .tok-str { color: #FCD34D; }
+  .tok-com { color: #A1A1AA; font-style: italic; }
+  .tok-fn  { color: #FCA5A5; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  th { background: #0A0A0A; color: #FFFFFF; text-align: left; padding: 9px 12px; font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; }
+  td { padding: 9px 12px; border-bottom: 1px solid var(--border-soft); vertical-align: top; color: var(--text-soft); }
+  tr:last-child td { border-bottom: none; }
+  td a { color: var(--brand); }
+  .bareme-sec td { background: var(--text); color: #FFFFFF; font-weight: 700; }
+  .bareme-total td { background: var(--brand); color: #FFFFFF; font-weight: 700; }
+  .num-col { text-align: center; white-space: nowrap; }
+  .frontmatter { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 6px; padding: 16px 20px; margin: 0 0 26px; }
+  .frontmatter table { margin: 0; background: transparent; border: none; border-radius: 0; }
+  .frontmatter th, .frontmatter td { border: none; padding: 4px 10px 4px 0; background: transparent; text-transform: none; letter-spacing: normal; font-size: 13.5px; color: var(--text-soft); }
+  .frontmatter th { color: var(--text-dim); font-weight: 500; font-family: var(--font-mono); font-size: 12px; width: 210px; }
+  .frontmatter td { color: var(--text); }
+  .guide { background: var(--guide-bg); border-left: 3px solid var(--guide-border); border-radius: 0 6px 6px 0; padding: 12px 16px; margin: 14px 0; font-size: 13.5px; color: var(--text); }
+  .guide-label { display: inline-block; font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--brand); font-weight: 700; margin-right: 8px; }
+  .banner-exemple { background: var(--example-bg); border-left: 3px solid var(--example-border); border-radius: 0 6px 6px 0; padding: 12px 16px; margin: 14px 0; font-size: 13.5px; color: var(--text); }
+  .banner-exemple-label { display: inline-block; font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--text); font-weight: 700; margin-right: 8px; }
+  .banner-calib { background: #FFF8DC; border-left: 3px solid #C9791C; border-radius: 0 6px 6px 0; padding: 12px 16px; margin: 14px 0 18px; font-size: 13px; color: var(--text); }
+  .banner-calib-label { display: inline-block; font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: #C9791C; font-weight: 700; margin-right: 8px; }
+  .todo { border: 1px dashed #D4D4D8; border-radius: 6px; padding: 13px 16px; margin: 12px 0; color: var(--text-dim); font-style: italic; font-size: 13.5px; background: var(--bg-elev); }
+  .todo-label { display: inline-block; font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-dim); font-weight: 700; margin-right: 8px; font-style: normal; }
+  .wf-cap { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-dim); margin: 18px 0 6px; }
+  .wireframe { border: 1.5px solid #C4C8D2; border-radius: 8px; background: #fff; margin: 8px 0 4px; overflow: hidden; max-width: 460px; }
+  .wireframe.wf-empty { border-style: dashed; }
+  .wf-empty-body { padding: 56px 16px; text-align: center; color: #9AA0AE; font-style: italic; font-size: 12.5px; }
+  .wf-bar { background: #ECEEF2; padding: 9px 13px; font-size: 11.5px; color: #3F3F46; border-bottom: 1px solid #DADCE3; font-family: var(--font-mono); font-weight: 600; }
+  .wf-filters { display: flex; gap: 6px; padding: 8px 13px; border-bottom: 1px solid #E8EAEF; background: #FAFBFC; flex-wrap: wrap; }
+  .wf-chip { font-family: var(--font-mono); font-size: 10px; padding: 3px 8px; border-radius: 10px; background: #FFFFFF; border: 1px solid #DADCE3; color: #6B7280; text-transform: uppercase; letter-spacing: 0.4px; }
+  .wf-chip.active { background: #0A0A0A; color: #FFFFFF; border-color: #0A0A0A; }
+  .wf-body { padding: 14px; display: flex; flex-direction: column; gap: 9px; }
+  .wf-bubble { max-width: 80%; padding: 8px 12px; border-radius: 10px; font-size: 12.5px; line-height: 1.45; }
+  .wf-bubble.bot { background: #F1F2F4; color: #0A0A0A; align-self: flex-start; border-bottom-left-radius: 3px; }
+  .wf-bubble.user { background: #0A0A0A; color: #fff; align-self: flex-end; border-bottom-right-radius: 3px; }
+  .wf-loading { padding: 5px 12px; color: #9AA0AE; font-style: italic; font-size: 11.5px; align-self: flex-start; }
+  .wf-input { display: flex; align-items: center; gap: 8px; border: 1px solid #D5D8E0; border-radius: 8px; padding: 8px 12px; color: #9AA0AE; font-size: 12.5px; margin: 2px 14px 14px; }
+  .wf-send { margin-left: auto; background: var(--brand); color: #fff; border-radius: 6px; padding: 4px 11px; font-size: 11px; font-weight: 600; }
+  .wf-fab { position: absolute; bottom: 60px; right: 14px; background: var(--brand); color: #fff; padding: 8px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; box-shadow: 0 3px 8px rgba(230, 0, 40, 0.4); }
+  .wf-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 13px; border-bottom: 1px solid #E8EAEF; font-size: 12.5px; color: #0A0A0A; }
+  .wf-sub { padding: 5px 13px 5px 28px; font-size: 11.5px; color: #6B7280; border-bottom: 1px solid #F1F3F6; }
+  .wf-row:last-child, .wf-sub:last-child { border-bottom: none; }
+  .wf-tag { font-family: var(--font-mono); font-size: 9.5px; background: #F1F2F4; color: #3F3F46; padding: 2px 8px; border-radius: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .wf-tag.brand { background: var(--brand); color: #FFFFFF; }
+  .wf-map { height: 200px; background: linear-gradient(135deg, #E8EEF2 0%, #DDE5EE 100%); position: relative; overflow: hidden; }
+  .wf-map::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(90deg, rgba(255,255,255,0.45) 1px, transparent 1px), linear-gradient(0deg, rgba(255,255,255,0.45) 1px, transparent 1px); background-size: 32px 32px; }
+  .wf-pin { position: absolute; width: 14px; height: 14px; border-radius: 50% 50% 50% 0; background: var(--brand); transform: rotate(-45deg); border: 2px solid #FFFFFF; box-shadow: 0 2px 4px rgba(0,0,0,0.25); }
+  .wf-pin.user { background: #0A0A0A; }
+  .wf-pref { padding: 14px; }
+  .wf-pref .label { font-family: var(--font-mono); font-size: 10px; color: #71717A; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 6px; font-weight: 700; }
+  .wf-pref .row { margin-bottom: 14px; }
+  .wf-pref .row:last-child { margin-bottom: 0; }
+  .wf-pref .chips { display: flex; gap: 5px; flex-wrap: wrap; }
+  .wf-pref .twocol { display: flex; gap: 24px; font-size: 12.5px; color: #0A0A0A; }
+  .wf-pref .twocol .col { flex: 1; }
+  .wf-pref .hint { margin-top: 12px; font-size: 11px; color: #6B7280; font-style: italic; }
+  .pager { display: flex; justify-content: space-between; gap: 16px; margin: 64px 0 0; padding-top: 28px; border-top: 1px solid var(--border); }
+  .pager a { flex: 0 1 320px; display: flex; flex-direction: column; padding: 12px 16px; border: 1px solid var(--border); border-radius: 6px; text-decoration: none; transition: all 0.15s; border-bottom: 1px solid var(--border); }
+  .pager a:hover { border-color: var(--brand); background: var(--bg-elev); }
+  .pager-next { margin-left: auto; text-align: right; }
+  .pager-spacer { flex: 0 1 320px; }
+  .pager-dir { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-dim); }
+  .pager-title { font-size: 14.5px; font-weight: 700; color: var(--text); margin-top: 4px; }
+  .pager a:hover .pager-title { color: var(--brand); }
+  .footer { margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--border); color: var(--text-dim); font-size: 11.5px; font-family: var(--font-mono); }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-dim); }
+  .sidebar::-webkit-scrollbar-track { background: var(--sidebar-bg); }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--sidebar-border); }
+  @media (max-width: 1024px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: relative; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+    .content { padding: 40px 30px 40px; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="34" height="34" rx="6" fill="#0A0A0A"/><path d="M10 9 L17 17 L24 9 M17 17 L17 26" stroke="#E60028" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>TP IA-first</span></div>
+    <div class="sidebar-subtitle">Bachelor 2 · Ynov</div>
+    <ul class="nav">
+      <li><a href="index.html"><span class="nav-num">▪</span>Vue d’ensemble</a></li>
+      <li class="nav-section">L’énoncé</li>
+      <li><a href="deroule.html"><span class="nav-num">·</span>Déroulé et méthode</a></li>
+      <li><a href="sujets.html"><span class="nav-num">·</span>Les sujets</a></li>
+      <li><a href="contraintes.html"><span class="nav-num">·</span>Contraintes techniques</a></li>
+      <li><a href="bareme.html"><span class="nav-num">·</span>Barème</a></li>
+      <li><a href="regles.html"><span class="nav-num">·</span>Règles et intégrité</a></li>
+      <li class="nav-section">Votre doc de conception</li>
+      <li><a href="01-produit-perimetre.html"><span class="nav-num">01.</span>Produit et périmètre</a></li>
+      <li><a href="02-modele-metier.html"><span class="nav-num">02.</span>Modèle métier</a></li>
+      <li><a href="03-securite.html"><span class="nav-num">03.</span>Sécurité</a></li>
+      <li><a href="04-test-strategy.html"><span class="nav-num">04.</span>Test Strategy</a></li>
+      <li><a href="05-wireframes.html"><span class="nav-num">05.</span>Wireframes</a></li>
+      <li class="nav-section">Exemple · Carnet de voyage</li>
+      <li><a href="01-produit-perimetre-exemple.html" class="active"><span class="nav-num">01.</span>Produit et périmètre</a></li>
+      <li><a href="02-modele-metier-exemple.html"><span class="nav-num">02.</span>Modèle métier</a></li>
+      <li><a href="03-securite-exemple.html"><span class="nav-num">03.</span>Sécurité</a></li>
+      <li><a href="04-test-strategy-exemple.html"><span class="nav-num">04.</span>Test Strategy</a></li>
+      <li><a href="05-wireframes-exemple.html"><span class="nav-num">05.</span>Wireframes</a></li>
+      <li class="nav-section">Ressources</li>
+      <li><a href="skill-doc-projet.html"><span class="nav-num">◆</span>Skill doc_projet</a></li>
+    </ul>
+    <div class="toc-title">Sommaire</div>
+    <ul class="toc">
+      <li><a href="#s1">1. Vision et utilisateurs</a></li>
+      <li><a href="#s2">2. User stories</a></li>
+      <li><a href="#s3">3. Catalogue d’intentions</a></li>
+      <li><a href="#s4">4. Hors-périmètre</a></li>
+    </ul>
+  </aside>
+
+  <main class="content">
+  <div class="content-inner">
+
+    <h1>01 · Produit et périmètre · exemple</h1>
+    <div class="frontmatter"><table><tr><th>Version</th><td>1.0</td></tr><tr><th>Dernière mise à jour</th><td>2026-05-25</td></tr><tr><th>Périmètre</th><td>Vision, utilisateurs, user stories, catalogue d’intentions, hors-périmètre</td></tr></table></div>
+    <p>Version pleinement complétée sur le sujet de référence « Carnet de voyage ».</p>
+    <div class="banner-exemple"><span class="banner-exemple-label">Exemple complet</span>Cette page est la version <strong>pleinement complétée</strong> de la section <em>01 · Produit et périmètre</em>, sur le sujet de référence « Carnet de voyage ».</div><div class="banner-calib"><span class="banner-calib-label">Note de calibrage</span>Cet exemple va <strong>plus loin que ce qui est demandé aux étudiants</strong> (3 entités au lieu de 2, geoloc, vue carte, mode offline). C’est volontaire : il sert d’horizon produit pour vous inspirer, pas d’attendu à reproduire en 3 h.</div>
+
+    <section id="s1">
+      <h2><span class="h2-num">1.</span>Vision et utilisateurs</h2>
+      
+      <p>Carnet de voyage remplace les notes éparpillées (carnet papier, vocaux, photos sans contexte) par une seule conversation. Sur le terrain, l’app sert de compagnon : un bouton « ici » géolocalisé crée une étape en un tap, et l’assistant suggère ce qu’on peut faire ensuite. Après le voyage, elle devient un journal : carte du voyage, résumé génératif, consultable n’importe quand.</p>
+      <h4>Personae</h4>
+      <ul>
+        <li><strong>Le voyageur perso</strong> (2 à 4 voyages par an), urbains et nature. Utilise son téléphone sur le terrain, son laptop ou sa tablette dans le canapé. N’aime pas perdre 2 minutes à remplir un formulaire pour noter qu’il est passé quelque part.</li>
+      </ul>
+      <h4>Double rôle</h4>
+      <ul>
+        <li><strong>Compagnon terrain</strong> (mode actif) : quick action « ici » géolocalisée, suggestion d’activité contextuelle, marche en réseau faible.</li>
+        <li><strong>Journal de souvenirs</strong> (après-voyage) : carte des étapes, résumé génératif, navigation par destination ou par période.</li>
+      </ul>
+    </section>
+
+    <section id="s2">
+      <h2><span class="h2-num">2.</span>User stories</h2>
+      
+      <p>Huit stories couvrant la préparation, le déroulement du voyage, la consultation et la personnalisation.</p>
+      <table>
+        <thead><tr><th>En tant que...</th><th>Je veux...</th><th>Afin de...</th></tr></thead>
+        <tbody>
+          <tr><td>voyageur</td><td>enregistrer un nouveau voyage en une phrase</td><td>retrouver tous mes projets de voyage au même endroit</td></tr>
+          <tr><td>voyageur sur le terrain</td><td>noter en un tap où je suis (bouton « ici »)</td><td>capturer l’instant sans m’interrompre, même les mains prises</td></tr>
+          <tr><td>voyageur sur le terrain</td><td>demander « qu’est-ce que je fais maintenant ? »</td><td>obtenir une suggestion d’activité cohérente avec ce que j’ai déjà fait et ma position</td></tr>
+          <tr><td>voyageur</td><td>retrouver mes voyages par destination ou par période</td><td>accéder rapidement à un voyage précis quand l’historique grossit</td></tr>
+          <tr><td>voyageur</td><td>corriger une étape mal saisie</td><td>que mon journal reste fiable</td></tr>
+          <tr><td>voyageur</td><td>voir mon voyage sur une carte</td><td>visualiser le parcours et raconter</td></tr>
+          <tr><td>voyageur</td><td>parler à l’assistant de mes goûts (« j’aime les musées, je marche beaucoup »)</td><td>que les suggestions soient personnalisées</td></tr>
+          <tr><td>voyageur</td><td>obtenir un résumé d’un voyage passé en quelques lignes</td><td>partager facilement et me souvenir de l’essentiel</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="s3">
+      <h2><span class="h2-num">3.</span>Catalogue d’intentions</h2>
+      
+      <p>Douze intentions, couvrant CRUD complet, lectures filtrées, deux génératifs (suggestion, résumé) et la gestion des préférences. La quick action « ici » est déclenchée par le bouton UI, pas par le chat : c’est une route serveur directe qui crée une étape avec la geoloc en cours.</p>
+      <table>
+        <thead><tr><th>Intention (exemple de phrase ou trigger)</th><th>Type</th><th>Action déclenchée</th><th>Réponse de l’assistant</th></tr></thead>
+        <tbody>
+          <tr><td>« ajoute un voyage à Lisbonne du 12 au 19 juin »</td><td>Création</td><td>Insertion d’un Voyage</td><td>Confirme et affiche le voyage créé</td></tr>
+          <tr><td>« ajoute une étape musée du fado à Lisbonne le 14 »</td><td>Création</td><td>Insertion d’une Étape rattachée au voyage Lisbonne</td><td>Confirme l’étape ajoutée</td></tr>
+          <tr><td>(bouton flottant « ici »)</td><td>Création quick</td><td>Insertion d’une Étape avec lat/lng courants, horodatage maintenant, voyage actif détecté</td><td>Confirme dans le chat (« noté ici, voyage Lisbonne »)</td></tr>
+          <tr><td>« qu’est-ce que j’ai prévu en juin ? »</td><td>Lecture filtrée</td><td>SELECT voyages où date_debut tombe en juin</td><td>Liste les voyages concernés</td></tr>
+          <tr><td>« montre mes voyages à Lisbonne »</td><td>Lecture filtrée</td><td>SELECT voyages par destination</td><td>Liste les voyages correspondants</td></tr>
+          <tr><td>« marque le voyage Lisbonne comme terminé »</td><td>Mise à jour</td><td>UPDATE statut du voyage</td><td>Confirme le nouveau statut</td></tr>
+          <tr><td>« corrige le lieu de l’étape musée du fado : c’est plutôt musée national »</td><td>Mise à jour</td><td>UPDATE de l’étape ciblée</td><td>Confirme la modification</td></tr>
+          <tr><td>« supprime le voyage Lyon »</td><td>Suppression</td><td>DELETE Voyage (avec confirmation si étapes)</td><td>Demande confirmation puis confirme</td></tr>
+          <tr><td>« qu’est-ce que je fais maintenant ? »</td><td>Génération</td><td>Prompt construit avec étapes faites + position + POIs OSM Overpass + préférences. Appel Ollama Cloud.</td><td>1 à 3 suggestions d’activité courtes</td></tr>
+          <tr><td>« résume mon voyage à Lisbonne en 3 phrases »</td><td>Génération</td><td>Résumé produit à partir des étapes</td><td>Affiche le résumé</td></tr>
+          <tr><td>« j’aime plutôt les musées et la marche, budget moyen »</td><td>Mise à jour préférences</td><td>UPDATE ligne Préférences (singleton par user)</td><td>« noté, j’en tiens compte pour les prochaines suggestions »</td></tr>
+          <tr><td>« qu’est-ce que tu sais de mes goûts ? »</td><td>Lecture préférences</td><td>SELECT Préférences</td><td>Affiche la liste des centres d’intérêt et le rythme</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="s4">
+      <h2><span class="h2-num">4.</span>Hors-périmètre</h2>
+      
+      <p>Refusé en v1 par souci de périmètre, et à reconsidérer en v2 :</p>
+      <ul>
+        <li><strong>Photos rattachées aux étapes</strong> : tentant mais ouvre tout un pan stockage et droits.</li>
+        <li><strong>Compagnons de voyage</strong> : qui était avec moi à telle étape. Utile pour les souvenirs, hors v1.</li>
+        <li><strong>Partage public d’un voyage terminé</strong> : URL en lecture seule, export PDF. Hors v1.</li>
+        <li><strong>Mode multi-device avec op log</strong> : pour l’instant un seul appareil à la fois, last-write-wins. Si plusieurs devices en parallèle, conflits gérés à la main.</li>
+      </ul>
+      <p>Refusé tout court (n’a pas vocation à entrer dans le périmètre) :</p>
+      <ul>
+        <li><strong>Réservation</strong> de billets, hôtels, transports : c’est un carnet, pas un planificateur.</li>
+        <li><strong>Itinéraires GPS</strong> et optimisation de trajet.</li>
+        <li>Demandes <strong>hors sujet</strong> (météo, traduction, recommandations touristiques générales) : l’assistant le signale et propose ce qu’il sait faire.</li>
+      </ul>
+    </section>
+
+    <nav class="pager"><a class="pager-prev" href="05-wireframes.html"><span class="pager-dir">&#8592; Précédent</span><span class="pager-title">Wireframes</span></a><a class="pager-next" href="02-modele-metier-exemple.html"><span class="pager-dir">Suivant &#8594;</span><span class="pager-title">Modèle métier</span></a></nav>
+
+    <div class="footer">TP IA-first · Énoncé et doc de conception · v1.0</div>
+
+  </div>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TP IA-first · Skill doc_projet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFFFFF; --bg-elev: #FAFAFA; --bg-elev-2: #F1F2F4;
+    --border: #E4E4E7; --border-soft: #EDEDF0;
+    --text: #0A0A0A; --text-soft: #3F3F46; --text-dim: #71717A;
+    --brand: #E60028; --brand-soft: #C00020;
+    --accent: #0A0A0A; --accent-soft: #3F3F46;
+    --code-bg: #F4F4F5;
+    --guide-bg: #FEE7EB; --guide-border: #E60028;
+    --example-bg: #F4F4F5; --example-border: #0A0A0A;
+    --sidebar-bg: #0A0A0A;
+    --sidebar-text: #E4E4E7; --sidebar-text-soft: #A1A1AA; --sidebar-text-dim: #71717A;
+    --sidebar-border: #27272A; --sidebar-elev: #18181B;
+    --sidebar-w: 320px; --content-max: 880px;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', 'Menlo', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+  body { font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.65; font-size: 15px; -webkit-font-smoothing: antialiased; }
+  .layout { display: grid; grid-template-columns: var(--sidebar-w) 1fr; min-height: 100vh; }
+  .sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--sidebar-bg); color: var(--sidebar-text); padding: 28px 22px; }
+  .sidebar-brand { display: flex; align-items: center; gap: 12px; font-size: 19px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.3px; margin-bottom: 4px; }
+  .sidebar-brand svg { flex-shrink: 0; }
+  .sidebar-brand .brand-accent { color: var(--brand); }
+  .sidebar-subtitle { font-family: var(--font-mono); font-size: 10px; color: var(--sidebar-text-dim); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 26px; }
+  .nav { list-style: none; }
+  .nav li { margin: 2px 0; }
+  .nav a { display: block; padding: 7px 10px; color: var(--sidebar-text-soft); text-decoration: none; font-size: 13.5px; border-radius: 4px; transition: all 0.12s ease; border-left: 2px solid transparent; }
+  .nav a:hover { color: var(--sidebar-text); background: var(--sidebar-elev); }
+  .nav a.active { color: #FFFFFF; background: var(--sidebar-elev); border-left-color: var(--brand); font-weight: 600; }
+  .nav-num { display: inline-block; color: var(--sidebar-text-dim); font-family: var(--font-mono); font-size: 11px; margin-right: 8px; width: 22px; }
+  .nav a.active .nav-num { color: var(--brand); }
+  .nav-section { font-size: 10px; color: var(--sidebar-text-dim); text-transform: uppercase; letter-spacing: 1.2px; padding: 20px 10px 6px; font-weight: 700; }
+  .toc-title { font-family: var(--font-mono); font-size: 10px; color: var(--sidebar-text-dim); text-transform: uppercase; letter-spacing: 1.2px; padding: 22px 10px 6px; font-weight: 700; }
+  .toc { list-style: none; }
+  .toc li { margin: 1px 0; }
+  .toc a { display: block; padding: 5px 10px 5px 22px; color: var(--sidebar-text-dim); text-decoration: none; font-size: 12.5px; border-radius: 4px; }
+  .toc a:hover { color: var(--sidebar-text); background: var(--sidebar-elev); }
+  .nav a, .toc a { border-bottom: none; }
+  .content { padding: 56px 64px 56px; max-width: calc(var(--content-max) + 128px); }
+  .content-inner { max-width: var(--content-max); }
+  h1 { font-size: 40px; font-weight: 800; color: var(--text); margin-bottom: 16px; letter-spacing: -0.8px; }
+  h1 .h1-accent { color: var(--brand); }
+  h2 { font-size: 26px; font-weight: 800; color: var(--text); margin: 54px 0 16px; padding-bottom: 11px; border-bottom: 2px solid var(--text); letter-spacing: -0.4px; }
+  h2 .h2-num { color: var(--brand); font-family: var(--font-mono); font-size: 17px; font-weight: 500; margin-right: 13px; }
+  h3 { font-size: 16px; font-weight: 700; color: var(--text); margin: 28px 0 10px; }
+  h3 .h3-accent { color: var(--brand); }
+  h4 { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--brand); text-transform: uppercase; letter-spacing: 0.6px; margin: 22px 0 8px; }
+  p { margin: 12px 0; }
+  ul, ol { margin: 12px 0 12px 24px; }
+  li { margin: 5px 0; }
+  a { color: var(--brand); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.15s; }
+  a:hover { border-bottom-color: var(--brand); }
+  strong { color: var(--text); font-weight: 700; }
+  em { color: var(--text-soft); font-style: italic; }
+  code { font-family: var(--font-mono); background: var(--code-bg); color: var(--brand); padding: 2px 6px; border-radius: 3px; font-size: 12.5px; border: 1px solid var(--border-soft); }
+  pre { background: #0A0A0A; color: #E4E4E7; border-radius: 6px; padding: 14px 16px; margin: 14px 0; overflow-x: auto; font-family: var(--font-mono); font-size: 12px; line-height: 1.55; }
+  pre code { background: transparent; color: inherit; border: none; padding: 0; font-size: inherit; }
+  .tok-key { color: #93C5FD; }
+  .tok-str { color: #FCD34D; }
+  .tok-com { color: #A1A1AA; font-style: italic; }
+  .tok-fn  { color: #FCA5A5; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  th { background: #0A0A0A; color: #FFFFFF; text-align: left; padding: 9px 12px; font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; }
+  td { padding: 9px 12px; border-bottom: 1px solid var(--border-soft); vertical-align: top; color: var(--text-soft); }
+  tr:last-child td { border-bottom: none; }
+  td a { color: var(--brand); }
+  .bareme-sec td { background: var(--text); color: #FFFFFF; font-weight: 700; }
+  .bareme-total td { background: var(--brand); color: #FFFFFF; font-weight: 700; }
+  .num-col { text-align: center; white-space: nowrap; }
+  .frontmatter { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 6px; padding: 16px 20px; margin: 0 0 26px; }
+  .frontmatter table { margin: 0; background: transparent; border: none; border-radius: 0; }
+  .frontmatter th, .frontmatter td { border: none; padding: 4px 10px 4px 0; background: transparent; text-transform: none; letter-spacing: normal; font-size: 13.5px; color: var(--text-soft); }
+  .frontmatter th { color: var(--text-dim); font-weight: 500; font-family: var(--font-mono); font-size: 12px; width: 210px; }
+  .frontmatter td { color: var(--text); }
+  .guide { background: var(--guide-bg); border-left: 3px solid var(--guide-border); border-radius: 0 6px 6px 0; padding: 12px 16px; margin: 14px 0; font-size: 13.5px; color: var(--text); }
+  .guide-label { display: inline-block; font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--brand); font-weight: 700; margin-right: 8px; }
+  .banner-exemple { background: var(--example-bg); border-left: 3px solid var(--example-border); border-radius: 0 6px 6px 0; padding: 12px 16px; margin: 14px 0; font-size: 13.5px; color: var(--text); }
+  .banner-exemple-label { display: inline-block; font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--text); font-weight: 700; margin-right: 8px; }
+  .banner-calib { background: #FFF8DC; border-left: 3px solid #C9791C; border-radius: 0 6px 6px 0; padding: 12px 16px; margin: 14px 0 18px; font-size: 13px; color: var(--text); }
+  .banner-calib-label { display: inline-block; font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: #C9791C; font-weight: 700; margin-right: 8px; }
+  .todo { border: 1px dashed #D4D4D8; border-radius: 6px; padding: 13px 16px; margin: 12px 0; color: var(--text-dim); font-style: italic; font-size: 13.5px; background: var(--bg-elev); }
+  .todo-label { display: inline-block; font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-dim); font-weight: 700; margin-right: 8px; font-style: normal; }
+  .wf-cap { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-dim); margin: 18px 0 6px; }
+  .wireframe { border: 1.5px solid #C4C8D2; border-radius: 8px; background: #fff; margin: 8px 0 4px; overflow: hidden; max-width: 460px; }
+  .wireframe.wf-empty { border-style: dashed; }
+  .wf-empty-body { padding: 56px 16px; text-align: center; color: #9AA0AE; font-style: italic; font-size: 12.5px; }
+  .wf-bar { background: #ECEEF2; padding: 9px 13px; font-size: 11.5px; color: #3F3F46; border-bottom: 1px solid #DADCE3; font-family: var(--font-mono); font-weight: 600; }
+  .wf-filters { display: flex; gap: 6px; padding: 8px 13px; border-bottom: 1px solid #E8EAEF; background: #FAFBFC; flex-wrap: wrap; }
+  .wf-chip { font-family: var(--font-mono); font-size: 10px; padding: 3px 8px; border-radius: 10px; background: #FFFFFF; border: 1px solid #DADCE3; color: #6B7280; text-transform: uppercase; letter-spacing: 0.4px; }
+  .wf-chip.active { background: #0A0A0A; color: #FFFFFF; border-color: #0A0A0A; }
+  .wf-body { padding: 14px; display: flex; flex-direction: column; gap: 9px; }
+  .wf-bubble { max-width: 80%; padding: 8px 12px; border-radius: 10px; font-size: 12.5px; line-height: 1.45; }
+  .wf-bubble.bot { background: #F1F2F4; color: #0A0A0A; align-self: flex-start; border-bottom-left-radius: 3px; }
+  .wf-bubble.user { background: #0A0A0A; color: #fff; align-self: flex-end; border-bottom-right-radius: 3px; }
+  .wf-loading { padding: 5px 12px; color: #9AA0AE; font-style: italic; font-size: 11.5px; align-self: flex-start; }
+  .wf-input { display: flex; align-items: center; gap: 8px; border: 1px solid #D5D8E0; border-radius: 8px; padding: 8px 12px; color: #9AA0AE; font-size: 12.5px; margin: 2px 14px 14px; }
+  .wf-send { margin-left: auto; background: var(--brand); color: #fff; border-radius: 6px; padding: 4px 11px; font-size: 11px; font-weight: 600; }
+  .wf-fab { position: absolute; bottom: 60px; right: 14px; background: var(--brand); color: #fff; padding: 8px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; box-shadow: 0 3px 8px rgba(230, 0, 40, 0.4); }
+  .wf-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 13px; border-bottom: 1px solid #E8EAEF; font-size: 12.5px; color: #0A0A0A; }
+  .wf-sub { padding: 5px 13px 5px 28px; font-size: 11.5px; color: #6B7280; border-bottom: 1px solid #F1F3F6; }
+  .wf-row:last-child, .wf-sub:last-child { border-bottom: none; }
+  .wf-tag { font-family: var(--font-mono); font-size: 9.5px; background: #F1F2F4; color: #3F3F46; padding: 2px 8px; border-radius: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .wf-tag.brand { background: var(--brand); color: #FFFFFF; }
+  .wf-map { height: 200px; background: linear-gradient(135deg, #E8EEF2 0%, #DDE5EE 100%); position: relative; overflow: hidden; }
+  .wf-map::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(90deg, rgba(255,255,255,0.45) 1px, transparent 1px), linear-gradient(0deg, rgba(255,255,255,0.45) 1px, transparent 1px); background-size: 32px 32px; }
+  .wf-pin { position: absolute; width: 14px; height: 14px; border-radius: 50% 50% 50% 0; background: var(--brand); transform: rotate(-45deg); border: 2px solid #FFFFFF; box-shadow: 0 2px 4px rgba(0,0,0,0.25); }
+  .wf-pin.user { background: #0A0A0A; }
+  .wf-pref { padding: 14px; }
+  .wf-pref .label { font-family: var(--font-mono); font-size: 10px; color: #71717A; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 6px; font-weight: 700; }
+  .wf-pref .row { margin-bottom: 14px; }
+  .wf-pref .row:last-child { margin-bottom: 0; }
+  .wf-pref .chips { display: flex; gap: 5px; flex-wrap: wrap; }
+  .wf-pref .twocol { display: flex; gap: 24px; font-size: 12.5px; color: #0A0A0A; }
+  .wf-pref .twocol .col { flex: 1; }
+  .wf-pref .hint { margin-top: 12px; font-size: 11px; color: #6B7280; font-style: italic; }
+  .pager { display: flex; justify-content: space-between; gap: 16px; margin: 64px 0 0; padding-top: 28px; border-top: 1px solid var(--border); }
+  .pager a { flex: 0 1 320px; display: flex; flex-direction: column; padding: 12px 16px; border: 1px solid var(--border); border-radius: 6px; text-decoration: none; transition: all 0.15s; border-bottom: 1px solid var(--border); }
+  .pager a:hover { border-color: var(--brand); background: var(--bg-elev); }
+  .pager-next { margin-left: auto; text-align: right; }
+  .pager-spacer { flex: 0 1 320px; }
+  .pager-dir { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-dim); }
+  .pager-title { font-size: 14.5px; font-weight: 700; color: var(--text); margin-top: 4px; }
+  .pager a:hover .pager-title { color: var(--brand); }
+  .footer { margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--border); color: var(--text-dim); font-size: 11.5px; font-family: var(--font-mono); }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-dim); }
+  .sidebar::-webkit-scrollbar-track { background: var(--sidebar-bg); }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--sidebar-border); }
+  @media (max-width: 1024px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: relative; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+    .content { padding: 40px 30px 40px; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="34" height="34" rx="6" fill="#0A0A0A"/><path d="M10 9 L17 17 L24 9 M17 17 L17 26" stroke="#E60028" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>TP IA-first</span></div>
+    <div class="sidebar-subtitle">Bachelor 2 · Ynov</div>
+    <ul class="nav">
+      <li><a href="index.html"><span class="nav-num">▪</span>Vue d’ensemble</a></li>
+      <li class="nav-section">L’énoncé</li>
+      <li><a href="deroule.html"><span class="nav-num">·</span>Déroulé et méthode</a></li>
+      <li><a href="sujets.html"><span class="nav-num">·</span>Les sujets</a></li>
+      <li><a href="contraintes.html"><span class="nav-num">·</span>Contraintes techniques</a></li>
+      <li><a href="bareme.html"><span class="nav-num">·</span>Barème</a></li>
+      <li><a href="regles.html"><span class="nav-num">·</span>Règles et intégrité</a></li>
+      <li class="nav-section">Votre doc de conception</li>
+      <li><a href="01-produit-perimetre.html"><span class="nav-num">01.</span>Produit et périmètre</a></li>
+      <li><a href="02-modele-metier.html"><span class="nav-num">02.</span>Modèle métier</a></li>
+      <li><a href="03-securite.html"><span class="nav-num">03.</span>Sécurité</a></li>
+      <li><a href="04-test-strategy.html"><span class="nav-num">04.</span>Test Strategy</a></li>
+      <li><a href="05-wireframes.html"><span class="nav-num">05.</span>Wireframes</a></li>
+      <li class="nav-section">Exemple · Carnet de voyage</li>
+      <li><a href="01-produit-perimetre-exemple.html"><span class="nav-num">01.</span>Produit et périmètre</a></li>
+      <li><a href="02-modele-metier-exemple.html"><span class="nav-num">02.</span>Modèle métier</a></li>
+      <li><a href="03-securite-exemple.html"><span class="nav-num">03.</span>Sécurité</a></li>
+      <li><a href="04-test-strategy-exemple.html"><span class="nav-num">04.</span>Test Strategy</a></li>
+      <li><a href="05-wireframes-exemple.html"><span class="nav-num">05.</span>Wireframes</a></li>
+      <li class="nav-section">Ressources</li>
+      <li><a href="skill-doc-projet.html" class="active"><span class="nav-num">◆</span>Skill doc_projet</a></li>
+    </ul>
+    <div class="toc-title">Sommaire</div>
+    <ul class="toc">
+      <li><a href="#s1">1. Vue d’ensemble</a></li>
+      <li><a href="#s2">2. Catalogue des 12 sections</a></li>
+      <li><a href="#s3">3. Standards inviolables</a></li>
+      <li><a href="#s4">4. Architecture Decision Records</a></li>
+      <li><a href="#s5">5. Bundle inclus dans ce support</a></li>
+      <li><a href="#s6">6. Code complet (SKILL.md)</a></li>
+    </ul>
+  </aside>
+
+  <main class="content">
+  <div class="content-inner">
+
+    <h1>Skill doc_projet</h1>
+    <div class="frontmatter"><table><tr><th>Version</th><td>1.0</td></tr><tr><th>Dernière mise à jour</th><td>2026-05-25</td></tr><tr><th>Périmètre</th><td>Présentation et code source de la skill doc_projet</td></tr></table></div>
+    <p>Cette page documente la skill <code>doc_projet</code> utilisée pour produire ce support. Vous trouvez ici la convention, les standards inviolables, et le code source intégral. Le bundle complet (SKILL.md, références, templates) est dans le dossier <code>skill-doc-projet/</code> à la racine du support.</p>
+
+    <section id="s1">
+      <h2><span class="h2-num">1.</span>Vue d’ensemble</h2>
+      
+      <p>La skill <code>doc_projet</code> maintient la cohérence des docs projet. Elle couvre deux scénarios :</p>
+      <ul>
+        <li><strong>Créer un nouveau projet</strong> : scaffolder l’arborescence complète (12 sections + index + decisions + assets) avec une charte graphique cohérente.</li>
+        <li><strong>Maintenir un projet existant</strong> : ajouter ou modifier une section, un ADR, des wireframes, en respectant la charte et la structure établies.</li>
+      </ul>
+      <h4>Périmètre</h4>
+      <p>La doc projet peut vivre à deux emplacements selon le projet :</p>
+      <table>
+        <thead><tr><th>Emplacement</th><th>Projets concernés</th><th>Convention</th></tr></thead>
+        <tbody>
+          <tr><td><code>/Documentations/{Projet}/</code></td><td>Pensaga, Touquand</td><td>Doc séparée du repo code</td></tr>
+          <tr><td><code>/Projects/{Projet}/docs/</code></td><td>Moha</td><td>Doc dans le repo code</td></tr>
+        </tbody>
+      </table>
+      <h4>Projets de référence</h4>
+      <ul>
+        <li><strong>Pensaga</strong> : étalon principal, charte dark + gold.</li>
+        <li><strong>Touquand</strong> : bi-thème light / dark, charte coral.</li>
+        <li><strong>Moha</strong> : light crème, sidebar dark navy, brand doré, accent lavande.</li>
+      </ul>
+    </section>
+
+    <section id="s2">
+      <h2><span class="h2-num">2.</span>Catalogue des 12 sections</h2>
+      
+      <p>Source de vérité du contenu attendu dans chaque section de la doc d’un projet.</p>
+      <table>
+        <thead><tr><th>#</th><th>Slug</th><th>Titre FR</th><th>Réponse à</th></tr></thead>
+        <tbody>
+          <tr><td>01</td><td><code>product-brief</code></td><td>Produit</td><td>Quel produit, pour qui, pourquoi ?</td></tr>
+          <tr><td>02</td><td><code>mvp-scope</code></td><td>Périmètre v1</td><td>Qu’est-ce qui rentre et qu’est-ce qui sort de la v1 ?</td></tr>
+          <tr><td>03</td><td><code>domain-model</code></td><td>Modèle métier</td><td>Quelles entités, quelles relations, quel vocabulaire ?</td></tr>
+          <tr><td>04</td><td><code>architecture</code></td><td>Architecture</td><td>Comment c’est structuré techniquement ?</td></tr>
+          <tr><td>05</td><td><code>security</code></td><td>Sécurité</td><td>Qui peut faire quoi, quels risques, quelle conformité ?</td></tr>
+          <tr><td>06</td><td><code>roadmap</code></td><td>Roadmap</td><td>Quand quoi, dans quel ordre, avec quelles dépendances ?</td></tr>
+          <tr><td>07</td><td><code>epics-user-stories</code></td><td>Epics et User Stories</td><td>Comment découpe-t-on le travail en livrables ?</td></tr>
+          <tr><td>08</td><td><code>design-system</code></td><td>Design System</td><td>Quelle identité visuelle, quels composants, quels tokens ?</td></tr>
+          <tr><td>09</td><td><code>test-strategy</code></td><td>Test Strategy</td><td>Comment on teste, à quel niveau, avec quels outils ?</td></tr>
+          <tr><td>10</td><td><code>coding-guidelines</code></td><td>Coding Guidelines</td><td>Quelles conventions de code, quels anti-patterns ?</td></tr>
+          <tr><td>11</td><td><code>infrastructure-cicd</code></td><td>Infrastructure et CI/CD</td><td>Où ça tourne, comment c’est déployé, comment on observe ?</td></tr>
+          <tr><td>12</td><td><code>wireframes</code></td><td>Wireframes</td><td>À quoi ressemblent les écrans v1 ?</td></tr>
+        </tbody>
+      </table>
+      <p class="ex-note">Le détail (frontmatter et plan-type) de chaque section est dans <a href="skill-doc-projet/references/structure.md"><code>references/structure.md</code></a>.</p>
+    </section>
+
+    <section id="s3">
+      <h2><span class="h2-num">3.</span>Standards inviolables</h2>
+      
+      <p>Pour tout fichier généré ou modifié par cette skill :</p>
+      <ul>
+        <li>HTML5, <code>&lt;html lang="fr"&gt;</code>, charset UTF-8, viewport meta.</li>
+        <li>CSS inline dans <code>&lt;style&gt;</code>. Pas de feuille externe (sauf Google Fonts).</li>
+        <li>Bloc <code>:root</code> en tête : tokens couleurs, fonts, <code>--sidebar-w</code>, <code>--content-max</code>.</li>
+        <li>Layout 2 colonnes : sidebar sticky de 280 à 320 px, main centré de 880 à 920 px max.</li>
+        <li>Responsive <code>@media (max-width: 1024px)</code> : sidebar en bandeau, main pleine largeur.</li>
+        <li>Nav numérotée 01 à 12 + section Références.</li>
+        <li>H1 = <code>NN · Titre</code> pour les sections, <code>{Projet} · {Sous-titre}</code> pour l’index.</li>
+        <li>H2 numérotées <code>&lt;span class="h2-num"&gt;N.&lt;/span&gt;Titre</code>, border-bottom, sections wrappées en <code>&lt;section id="sN"&gt;</code>.</li>
+        <li>Bloc <code>.frontmatter</code> juste sous le H1 : table 3 lignes (Version, Dernière mise à jour ISO YYYY-MM-DD, Périmètre).</li>
+        <li>Tables très utilisées : header coloré uppercase mono, alignement top, hover sur les lignes.</li>
+        <li>Footer en pied : <code>{Projet} · {sous-titre} · v{X.Y}</code>, mono, dim.</li>
+        <li>JetBrains Mono universellement pour code, numéros nav, captions, frontmatter labels, footer.</li>
+        <li><strong>Aucun tiret cadratin (U+2014) ni demi-cadratin (U+2013)</strong>, sans exception. Alternatives prescrites : deux-points, virgule, parenthèses, puce médiane <code>·</code>.</li>
+      </ul>
+    </section>
+
+    <section id="s4">
+      <h2><span class="h2-num">4.</span>Architecture Decision Records</h2>
+      
+      <p>Les ADR documentent les décisions structurantes d’un projet. <strong>Append-only</strong> : on ne réécrit jamais un ADR existant, on en crée un nouveau qui supersede.</p>
+      <h4>Emplacement et nommage</h4>
+      <ul>
+        <li>Dossier : <code>{Projet}/decisions/</code></li>
+        <li>Index : <code>decisions/index.html</code> (landing avec liste des ADRs)</li>
+        <li>Fichiers : <code>NNNN-short-title.html</code> (4 chiffres séquentiels, kebab-case anglais)</li>
+      </ul>
+      <h4>Structure d’un ADR</h4>
+      <ol>
+        <li><strong>Frontmatter</strong> : Statut (Proposé / Accepté / Superseded par ADR NNNN / Déprécié), Date, Décideurs, Sujet (une phrase).</li>
+        <li><strong>Contexte</strong> : pourquoi cette décision est nécessaire, contraintes, options envisagées.</li>
+        <li><strong>Décision</strong> : formulée explicitement et sans ambiguïté.</li>
+        <li><strong>Options envisagées</strong> : table comparative ou liste, avec pros, cons, et pourquoi retenue ou écartée.</li>
+        <li><strong>Conséquences</strong> : ce qui devient possible ou contraint, dette éventuelle.</li>
+        <li><strong>Références</strong> : liens vers la spec et docs externes pertinentes.</li>
+      </ol>
+      <h4>Quand créer un ADR</h4>
+      <ul>
+        <li>Choix de stack ou d’architecture (techno, pattern, framework).</li>
+        <li>Modèle d’authentification, gestion de PII.</li>
+        <li>Choix économique (pricing, provider payant).</li>
+        <li>Compatibilité (langues, navigateurs cibles).</li>
+        <li>Décision difficile à inverser (migration coûteuse).</li>
+      </ul>
+      <p class="ex-note">Détails complets dans <a href="skill-doc-projet/references/adr.md"><code>references/adr.md</code></a>.</p>
+    </section>
+
+    <section id="s5">
+      <h2><span class="h2-num">5.</span>Bundle inclus dans ce support</h2>
+      
+      <p>Le dossier <code>skill-doc-projet/</code> à la racine de ce support contient :</p>
+      <pre><code>skill-doc-projet/
+├── SKILL.md
+├── references/
+│   ├── structure.md   (catalogue des 12 sections, plan-type)
+│   ├── chrome.md      (anatomie HTML commune : tokens, sidebar, frontmatter, tables, footer, responsive)
+│   └── adr.md         (pattern Architecture Decision Records)
+└── assets/
+    ├── index-template.html
+    ├── section-template.html
+    └── adr-template.html</code></pre>
+      <table>
+        <thead><tr><th>Fichier</th><th>Objet</th></tr></thead>
+        <tbody>
+          <tr><td><a href="skill-doc-projet/SKILL.md"><code>SKILL.md</code></a></td><td>Description, scénarios, workflows et standards de la skill (source ci-dessous)</td></tr>
+          <tr><td><a href="skill-doc-projet/references/structure.md"><code>references/structure.md</code></a></td><td>Catalogue exact des 12 sections (slug, titre FR, plan-type)</td></tr>
+          <tr><td><a href="skill-doc-projet/references/chrome.md"><code>references/chrome.md</code></a></td><td>Anatomie HTML commune (tokens, sidebar, frontmatter, tables, footer, responsive)</td></tr>
+          <tr><td><a href="skill-doc-projet/references/adr.md"><code>references/adr.md</code></a></td><td>Pattern Architecture Decision Records</td></tr>
+          <tr><td><a href="skill-doc-projet/assets/index-template.html"><code>assets/index-template.html</code></a></td><td>Template du landing page (placeholders à remplacer)</td></tr>
+          <tr><td><a href="skill-doc-projet/assets/section-template.html"><code>assets/section-template.html</code></a></td><td>Template d’une page de section</td></tr>
+          <tr><td><a href="skill-doc-projet/assets/adr-template.html"><code>assets/adr-template.html</code></a></td><td>Template d’un ADR</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="s6">
+      <h2><span class="h2-num">6.</span>Code complet (SKILL.md)</h2>
+      
+      <p>Source intégrale de la skill, telle qu’utilisée pour produire ce support. Vous pouvez la lire, vous en inspirer, et la réutiliser pour vos futurs projets.</p>
+      <pre><code>---
+name: doc_projet
+description: Crée ou met à jour la documentation projet de Pierre : spécification d'architecture multi-fichiers en HTML autonome (structure 12 sections + decisions/ + index.html), suivant la convention de Pensaga, Touquand et Moha. Déclencher quand Pierre dit "doc projet", "doc Pensaga", "doc Touquand", "doc Moha", "doc {projet}", "spec d'archi", "spécification d'architecture", "scaffolde la doc", "crée la doc du projet", "ajoute une section", "nouveau ADR", "mets à jour la spec", "complète la doc", "lance la doc", "prépare le squelette", "monte la conception", ou toute demande touchant les dossiers de doc projet (Documentations/{Projet}/ ou Projects/{Projet}/docs/). La skill adapte la charte graphique au projet en lisant son index.html. NE PAS déclencher pour Pilily Portail (hors-périmètre). Si un projet utilise déjà une convention concurrente (.md notamment), la skill s'arrête et demande à Pierre avant d'écrire.
+---
+
+# doc_projet · Documentation projet selon la convention Pierre
+
+Cette skill maintient la cohérence de la documentation projet de Pierre. Elle couvre deux scénarios principaux :
+
+1. **Créer un nouveau projet** : scaffolder l'arborescence complète (12 sections + index + decisions + assets) avec une charte graphique cohérente.
+2. **Maintenir un projet existant** : ajouter ou modifier une section, un ADR, des wireframes, en respectant la charte du projet et la structure établie.
+
+## Périmètre
+
+**Inclus** : la doc projet de Pierre, qui peut vivre à deux emplacements selon le projet :
+
+| Emplacement | Projets concernés | Convention |
+|---|---|---|
+| `/Users/pierrelefebvre/Documents/Claude/Projects/Documentations/{Projet}/` | Pensaga, Touquand | Doc séparée du repo code |
+| `/Users/pierrelefebvre/Documents/Claude/Projects/{Projet}/docs/` | Moha | Doc dans le repo code |
+
+Le format reste identique dans les deux cas : HTML autonome 12-sections + `decisions/` + `index.html`.
+
+**Exclu** : `Pilily Portail/` (explicitement hors-périmètre selon Pierre). Ne pas appliquer cette skill ni proposer ses templates dans ce dossier.
+
+**Projets de référence** :
+- **Pensaga** : le plus complet, étalon principal (charte dark + gold).
+- **Touquand** : bi-thème light/dark, charte coral.
+- **Moha** : light, charte crème + navy + doré + lavande, sidebar dark navy.
+
+## Détection de convention concurrente : RÈGLE CRITIQUE
+
+Avant TOUTE écriture sur un projet existant, vérifier le format des fichiers déjà présents dans le dossier cible :
+
+1. **Lister** les fichiers du dossier (`ls` ou Glob).
+2. **Compter** les `.html` vs les `.md` vs autres formats.
+3. **Décider** :
+   - **Majorité `.html`** → continuer normalement, c'est un projet de la convention.
+   - **Majorité `.md` ou autre format** → **STOP**. Ne JAMAIS écrire un seul fichier dans la convention concurrente. Demander explicitement à Pierre :
+     ```
+     Le projet {Projet} contient déjà N fichiers Markdown dans une convention différente
+     ({lister les noms typiques observés}). Ma convention est HTML autonome 12-sections.
+     Quel est le bon mouvement :
+     (a) migrer ce projet vers HTML (je scaffolde + mappe le contenu existant)
+     (b) garder en Markdown et je m'arrête (la skill ne s'applique pas ici)
+     (c) autre : précise
+     ```
+   - **Dossier vide ou inexistant** → c'est un nouveau projet, suivre le workflow "nouveau projet".
+   - **Mixte** → demander précision avant d'agir.
+
+Pourquoi : sur Moha, la skill a écrit du Markdown silencieusement parce que les fichiers existants étaient en `.md`. C'est un bug : la convention n'est PAS de s'adapter au format trouvé, c'est d'imposer le HTML autonome 12-sections. Si l'utilisateur veut autre chose, il doit le dire explicitement.
+
+## Référence : où trouver quoi
+
+Avant d'écrire ou de modifier, consulter ces ressources bundled :
+
+- `references/structure.md` : catalogue exact des 12 sections (slug, titre FR, contenu attendu, plan-type)
+- `references/chrome.md` : anatomie HTML commune : tokens CSS, sidebar, frontmatter, h1/h2 numérotation, tables, footer, responsive, breakpoints, fonts
+- `references/adr.md` : pattern Architecture Decision Records (`decisions/`, append-only, format figé)
+- `assets/index-template.html` : template du landing page, neutre (placeholders à remplacer)
+- `assets/section-template.html` : template d'une page de section, neutre
+- `assets/adr-template.html` : template d'un ADR
+
+## Workflow : projet existant
+
+1. **Localiser le projet**. Chercher dans les deux emplacements possibles :
+   - `/Users/pierrelefebvre/Documents/Claude/Projects/Documentations/{Projet}/`
+   - `/Users/pierrelefebvre/Documents/Claude/Projects/{Projet}/docs/`
+
+   Si introuvable, demander à Pierre où se trouve le projet ou s'il s'agit d'un nouveau.
+
+2. **Détection de convention concurrente** (cf. section dédiée plus haut). Si le dossier contient majoritairement du Markdown ou un format autre que HTML 12-sections, S'ARRÊTER et demander.
+
+3. **Extraire la charte graphique** en lisant le bloc `:root { ... }` de `index.html` du projet. Récupérer :
+   - Toutes les variables CSS de couleurs (background, surfaces, borders, text, brand, accents, semantic).
+   - Les variables de typographie (`--font`, `--font-mono`, `--serif`, `--sans` selon le projet).
+   - Les imports Google Fonts si présents.
+   - `--sidebar-w` et `--content-max`.
+
+   Cette charte doit être **recopiée à l'identique** dans tout nouveau fichier généré pour ce projet. Ne jamais inventer de nouvelles couleurs ou substituer les fonts.
+
+3. **Lire la nav existante** dans le `&lt;aside class="sidebar"&gt;` d'un fichier déjà rédigé pour conserver :
+   - Les libellés FR exacts (ex: "Périmètre v1", pas "Scope v1").
+   - L'ordre et la numérotation des liens.
+   - Les sections additionnelles ("Références", "Cahier des charges", etc.).
+
+4. **Lire un fichier section voisin** déjà rédigé pour caler le ton, le niveau de détail, le pattern de TOC interne, l'usage des blockquotes/admonitions s'il y en a.
+
+5. **Avant toute modification majeure** d'un fichier existant : créer un backup `.bak` (`{file}.html.bak`).
+
+6. **Garder la nav synchrone** : si on ajoute un nouveau fichier (rare, car l'arbo des 12 est stable), il faut mettre à jour la sidebar de TOUS les autres fichiers, incluant `index.html` et `decisions/index.html`.
+
+7. **Mettre à jour le frontmatter** : la date "Dernière mise à jour" passe à la date du jour (format ISO `YYYY-MM-DD`), et bumper la version mineure si modification substantielle.
+
+## Workflow : nouveau projet
+
+1. **Demander à Pierre** :
+   - Nom human-readable du projet (ex: "Tagora", "Mon Nouveau Truc"). Le dossier portera ce nom tel quel (espaces autorisés).
+   - **Emplacement souhaité** :
+     - `/Documentations/{Projet}/` : doc séparée du repo code (cas Pensaga, Touquand).
+     - `/Projects/{Projet}/docs/` : doc dans le repo code (cas Moha).
+   - S'il a un logo : path vers le fichier (sera copié dans `assets/`). Sinon, placeholder.
+   - Charte graphique. Cinq pistes :
+     - **"Comme Pensaga"** → dark fond `#0a0e14`, accent or `#d4af37`, Cormorant Garamond + Inter
+     - **"Comme Touquand"** → bi-thème light/dark toggle, coral `#FF6B57` + jaune `#FFD23F`, Poppins
+     - **"Comme Moha"** → light crème `#F9F6F1`, sidebar dark navy `#2A2755`, brand doré `#FFC800`, accent lavande `#6C63AC`, Inter (sans serif)
+     - **"Nouvelle palette"** → demander couleur primaire, secondaire (optionnel), base sombre/claire, ambiance souhaitée. Inférer le reste avec une palette cohérente.
+
+2. **Vérifier que le dossier cible n'existe pas déjà** (sinon appliquer la règle de détection de convention concurrente).
+
+3. **Scaffolder** sous l'emplacement choisi :
+   - `index.html` (depuis `assets/index-template.html`, remplir nav + plan)
+   - `01-product-brief.html` à `12-wireframes.html` (12 fichiers depuis `assets/section-template.html`)
+   - `decisions/index.html` (depuis adaptation du template, vide)
+   - `assets/logo.{ext}` (si logo fourni)
+
+   Chaque fichier porte :
+   - Le titre `NN · Titre FR`
+   - Le frontmatter (Version 0.1 Draft, date du jour, périmètre extrait du catalogue)
+   - Une section "À rédiger" placeholder (juste un `&lt;p&gt;` informatif)
+   - La nav complète et synchronisée
+
+4. **Rapporter à Pierre** : où c'est créé, le nombre de fichiers générés, et lui rappeler que les sections sont vides, prêtes à être remplies au fil du projet.
+
+## Standards inviolables
+
+Pour tout fichier généré ou modifié par cette skill :
+
+- HTML 5, `&lt;html lang="fr"&gt;`, charset UTF-8, viewport meta.
+- CSS **inline** dans `&lt;style&gt;`. Pas de feuille externe (sauf Google Fonts via `&lt;link&gt;`).
+- Bloc `:root { ... }` en tête : tokens couleurs + fonts + `--sidebar-w` + `--content-max`.
+- Layout 2 colonnes : sidebar sticky/fixed à gauche (280-320px), main à droite (max ~880-920px).
+- Responsive `@media (max-width: 1024px)` : sidebar passe en bandeau supérieur, main pleine largeur.
+- En-tête sidebar : logo + nom projet + sous-titre ("Spécification d'architecture" pour Pensaga, "Conception" pour Touquand/Kylii ; respecter ce qui existe).
+- Nav numérotée 01→12 + section "Références" (ADRs et cahier des charges si applicable).
+- Sur les pages de section (pas l'index) : sommaire local (TOC) sous la nav, pointant vers `#s1, #s2…`.
+- H1 = `"NN · Titre"` pour les sections, `"{Projet} · Spécification d'architecture"` pour l'index.
+- Bloc `.frontmatter` juste sous le H1 : table 3 lignes (Version, Dernière mise à jour ISO `YYYY-MM-DD`, Périmètre).
+- H2 numérotées avec `&lt;span class="h2-num"&gt;N.&lt;/span&gt;Titre`, border-bottom, font serif si le projet en a un.
+- Sections : `&lt;section id="s1"&gt;…&lt;/section&gt;`, `&lt;section id="s2"&gt;…&lt;/section&gt;`.
+- Tables très utilisées pour structurer (plans, mappings, décisions, comparatifs) : header coloré uppercase mono, alignement top, hover sur les lignes.
+- Footer en bas de page : `{Projet} · {sous-titre} · v{X.Y}`, font mono, couleur dim.
+- JetBrains Mono universellement pour : code, numéros de section nav, captions, frontmatter labels, footer.
+
+## Convention de nommage
+
+- **Dossier projet** : nom human-readable, tel que Pierre le donne (`Touquand`, ``, `Mon Projet`).
+- **Fichiers de section** : `NN-slug.html` avec slug stable. Variations admises pour cohérence avec un projet existant :
+
+  | # | Slug canonique | Variantes acceptées |
+  |---|---|---|
+  | 01 | `product-brief` | · |
+  | 02 | `mvp-scope` | `scope`, `scope-v1` |
+  | 03 | `domain-model` | · |
+  | 04 | `architecture` | · |
+  | 05 | `security` | · |
+  | 06 | `roadmap` | · |
+  | 07 | `epics-user-stories` | `epics-stories`, `epics` |
+  | 08 | `design-system` | · |
+  | 09 | `test-strategy` | · |
+  | 10 | `coding-guidelines` | · |
+  | 11 | `infrastructure-cicd` | `infra-cicd`, `infrastructure` |
+  | 12 | `wireframes` | · |
+
+  Pour un nouveau projet, prendre le slug canonique. Pour un existant, prendre celui déjà utilisé.
+
+- **ADRs** : `decisions/NNNN-short-title.html` (4 chiffres séquentiels, kebab-case anglais), append-only.
+- **Backups** : `{file}.html.bak` avant modification majeure.
+
+## Workflow : migration depuis une convention concurrente
+
+Quand Pierre choisit l'option (a) "migrer vers HTML" sur un projet en Markdown (ou autre format) :
+
+1. **Inventorier** les sources existantes (lister tous les fichiers et leur structure).
+2. **Définir la charte** : si un README ou équivalent contient déjà une palette/charte (cas Moha), l'extraire ; sinon demander à Pierre.
+3. **Mapper** le contenu existant vers les 12 sections cibles (cf. `references/structure.md` pour le catalogue). Identifier explicitement :
+   - Quelles sections ont du contenu source à porter.
+   - Quelles sections seront en placeholder "À rédiger".
+   - Quels contenus sources ne rentrent pas naturellement dans les 12 (à signaler à Pierre).
+4. **Scaffolder** les 14 fichiers HTML normalement, en injectant le contenu mappé section par section. Les sections sans source restent en placeholder structuré.
+5. **NE PAS supprimer les sources Markdown** : Pierre validera section par section, la suppression se fera dans une passe ultérieure explicitement demandée.
+6. **Pour les projets longs ou denses** (&gt;10 fichiers source ou &gt;2000 lignes), envisager de déléguer le scaffold à un subagent avec un brief détaillé reprenant : la charte, le mapping section par section, et la liste des standards inviolables.
+
+## Tirets cadratin (U+2014) et demi-cadratin (U+2013) : interdits
+
+Aucun tiret cadratin (U+2014, em-dash) ni tiret demi-cadratin (U+2013, en-dash) ne doit apparaître dans un fichier généré ou modifié par cette skill, **sans aucune exception**, y compris dans les titres, le frontmatter, les blockquotes, les footers, les cellules de tableau, les énumérations et les commentaires HTML. Le chrome n'est pas une exception. Les rapports d'agent ne sont pas une exception. Les blocs `&lt;title&gt;` ne sont pas une exception.
+
+### Pourquoi cette règle
+
+Pierre maintient une typographie française stricte sans tirets cadratin sur ses projets (cas explicite : Moha). La cohérence visuelle de la documentation en dépend, et le tiret cadratin se glisse trop facilement par mimétisme avec d'autres outils. Une exception ouvre toujours la porte à des dérives ; pas d'exception, pas de débat.
+
+### Contextes tentants et alternatives prescrites
+
+| Contexte | Tentation | Alternative prescrite |
+|---|---|---|
+| Titre composé `&lt;h1&gt;Projet · Sous-titre&lt;/h1&gt;` | em-dash | `Projet · Sous-titre` (puce médiane U+00B7) ou `Projet : Sous-titre` |
+| Balise `&lt;title&gt;Projet · NN · Section&lt;/title&gt;` | em-dash | `Projet · NN · Section` ou `Projet : NN · Section` |
+| Footer `Projet · type · v0.1` | em-dash | `Projet · type · v0.1` |
+| Frontmatter cellule `Architecture cible MVP : frontend, backend` | em-dash incise | `Architecture cible MVP : frontend, backend` ou `Architecture cible MVP (frontend, backend)` |
+| Aparté en pleine phrase `Le cahier (comportement écran par écran) est dans...` | em-dash entre virgules | Parenthèses : `Le cahier (comportement écran par écran) est dans...` ou deux points : `Le cahier : comportement écran par écran. Il est dans...` |
+| Liste avec tiret de tête `- item` | em-dash bullet | `-` ASCII ou `&lt;li&gt;` HTML |
+| Cellule de table vide `&lt;td&gt;·&lt;/td&gt;` | em-dash placeholder | `&lt;td&gt;·&lt;/td&gt;` ou `&lt;td&gt;(à compléter)&lt;/td&gt;` |
+| User story `En tant que X, je veux Y` | em-dash séparateur | `En tant que X, je veux Y, afin de Z` (virgules) |
+| Tableau "Sujet : Décision" | em-dash colonne | Deux colonnes séparées (`&lt;th&gt;Sujet&lt;/th&gt;&lt;th&gt;Décision&lt;/th&gt;`) ou `Sujet : Décision` dans une seule cellule |
+
+### Caractères autorisés et leurs usages
+
+- `:` (deux-points) : séparateur explicite, définition, titre + description
+- `·` (puce médiane U+00B7) : séparateur de chrome court, footer, navigation
+- `,` (virgule) : incise courante, liste
+- `(...)` (parenthèses) : aparté, précision
+- `;` (point-virgule) : séparation forte dans une phrase
+- `.` (point) : couper en deux phrases
+- `-` (tiret ASCII U+002D) : kebab-case (`product-brief`), liste Markdown bullet, plage numérique simple
+
+### Check post-traitement obligatoire
+
+Après toute génération ou modification d'un fichier par cette skill, exécuter (les deux caractères recherchés sont U+2014 et U+2013, à insérer littéralement dans la regex au moment de l'exécution) :
+
+```bash
+grep -nP "\x{2014}|\x{2013}" &lt;fichier&gt;
+```
+
+Le résultat doit être **vide** (aucune ligne retournée). Si une seule occurrence est trouvée, ne pas livrer le fichier : corriger d'abord.
+
+Pour vérifier l'ensemble d'un projet en une commande :
+
+```bash
+grep -rnP "\x{2014}|\x{2013}" /Users/pierrelefebvre/Documents/Claude/Projects/{Documentations|Moha/docs}/{Projet} &amp;&amp; echo "FAIL" || echo "OK"
+```
+
+## Autres anti-patterns
+
+À ne PAS faire :
+
+- **Écrire dans une convention concurrente** (Markdown, AsciiDoc, etc.) sans avoir explicitement demandé et obtenu l'accord de Pierre. La convention est HTML autonome point. Si un projet est dans une autre convention, appliquer la règle de détection (s'arrêter et demander).
+- Réécrire un fichier sans backup `.bak` au préalable.
+- Changer la palette ou les fonts d'un projet existant sans demander confirmation explicite.
+- Briser la cohérence de la nav : si on ajoute/renomme un fichier, ne jamais oublier de mettre à jour la sidebar des autres pages.
+- Utiliser de l'anglais dans les titres ou le contenu (sauf termes techniques universels comme "API", "CI/CD", "MVP").
+- Reformater le frontmatter (la table à 3 lignes Version / Dernière mise à jour / Périmètre est intouchable, +1 ligne Statut admise).
+- Appliquer ce pattern à `Pilily Portail/`.
+- Inventer de nouvelles sections en dehors du catalogue 12 (préférer une sous-section H2 dans une section existante).
+- Importer des CSS/JS externes au-delà de Google Fonts.
+- Supprimer des fichiers source Markdown lors d'une migration sans validation explicite section par section.
+
+## Pourquoi ces conventions
+
+Pierre maintient ces docs comme livrables de conception transmis aux équipes de dev (et à lui-même au fil du temps). Le format HTML autonome permet : lecture sans toolchain, hébergement statique trivial, archivage robuste, et un rendu visuel soigné qui reflète la qualité attendue du projet. La structure 12-sections est issue de l'expérience accumulée sur plusieurs projets : chaque section répond à une question spécifique du cadrage. La charte graphique par projet renforce l'identité produit dès la phase de conception.
+</code></pre>
+    </section>
+
+    <nav class="pager"><a class="pager-prev" href="05-wireframes-exemple.html"><span class="pager-dir">&#8592; Précédent</span><span class="pager-title">Wireframes</span></a><span class="pager-spacer"></span></nav>
+
+    <div class="footer">TP IA-first · Énoncé et doc de conception · v1.0</div>
+
+  </div>
+  </main>
+</div>
+</body>
+</html>
